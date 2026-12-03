@@ -6,7 +6,19 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Scenes/MenuPrincipal.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Nivel1_Pociones.unity
+    guid: 47c4920990a65c448802fe126a7f20b4
+  - enabled: 1
+    path: Assets/Scenes/Nivel2_Esfera.unity
+    guid: 8bfc4fccc66dac44d97db187f61b2348
+  - enabled: 1
+    path: Assets/Scenes/Nivel3_Hechizos.unity
+    guid: f81ea67b5bca8254e8e58fab0a19934a
+  - enabled: 1
+    path: Assets/Scenes/Nivel4_Duelo.unity
+    guid: 2e66da623bb5e3b40851396033505d15
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
