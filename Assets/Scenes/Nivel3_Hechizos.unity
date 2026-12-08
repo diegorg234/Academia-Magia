@@ -747,7 +747,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 359be1b237954a54284eaf8ae7267db4, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 4.279
+      value: 4.353
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 359be1b237954a54284eaf8ae7267db4, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4604,6 +4604,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 46761500}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 38abd8a2c8cf1214c9bee7bfaf967dc6, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2162
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 38abd8a2c8cf1214c9bee7bfaf967dc6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.455
       objectReference: {fileID: 0}
@@ -7137,9 +7141,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 359be1b237954a54284eaf8ae7267db4, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 359be1b237954a54284eaf8ae7267db4, type: 3}
       propertyPath: m_Name
       value: torch_lit (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 359be1b237954a54284eaf8ae7267db4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -94,14 +94,11 @@ public class LaberintoVoz : MonoBehaviour, ISpeechToTextListener
             return;
         }
 
-        // Permite comprobar qué ha entendido realmente el reconocedor.
         Debug.Log("Voz reconocida: [" + frase + "]");
 
         string orden = frase.ToLowerInvariant().Trim().TrimEnd('.', '!', '?', ',', ' ');
         string[] partes = orden.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
-        // Reconocemos números variables: "avanza 5", "retrocede dos",
-        // "avanza tres casillas" o "retrocede 1 casilla".
         if (partes.Length >= 2 &&
             (partes[0] == "avanza" || partes[0] == "retrocede"))
         {
@@ -130,7 +127,6 @@ public class LaberintoVoz : MonoBehaviour, ISpeechToTextListener
             return;
         }
 
-        // Añadimos la orden y su cantidad al array.
         Array.Resize(ref instrucciones, instrucciones.Length + 1);
         instrucciones[instrucciones.Length - 1] = orden;
 
@@ -186,22 +182,26 @@ public class LaberintoVoz : MonoBehaviour, ISpeechToTextListener
         ejecutando = true;
         bloqueado = false;
 
-        foreach (string orden in instrucciones)
+        foreach (string ordenOriginal in instrucciones)
         {
+            if (string.IsNullOrWhiteSpace(ordenOriginal))
+                continue;
+
+            string orden = ordenOriginal.Trim().ToUpperInvariant();
             texto.text = "Ejecutando: " + orden;
 
-            string[] partes = orden.Split(' ');
+            string[] partes = orden.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
-            if (partes[0] == "AVANZA")
-                yield return Mover(1, int.Parse(partes[1]));
-            else if (partes[0] == "RETROCEDE")
-                yield return Mover(-1, int.Parse(partes[1]));
+            if (partes[0] == "AVANZA" && partes.Length >= 2 && int.TryParse(partes[1], out int pasosAvanza))
+                yield return Mover(1, pasosAvanza);
+            else if (partes[0] == "RETROCEDE" && partes.Length >= 2 && int.TryParse(partes[1], out int pasosRetrocede))
+                yield return Mover(-1, pasosRetrocede);
             else if (orden == "IZQUIERDA")
-                jugador.Rotate(0, -90, 0);
+                jugador.Rotate(0f, -90f, 0f, Space.World);
             else if (orden == "DERECHA")
-                jugador.Rotate(0, 90, 0);
+                jugador.Rotate(0f, 90f, 0f, Space.World);
             else if (orden == "VUELTA")
-                jugador.Rotate(0, 180, 0);
+                jugador.Rotate(0f, 180f, 0f, Space.World);
 
             if (bloqueado || terminado)
                 break;
@@ -244,6 +244,7 @@ public class LaberintoVoz : MonoBehaviour, ISpeechToTextListener
 
             if (fuera || hayObstaculo)
             {
+                Debug.Log($"Bloqueado en {destino} | Fuera: {fuera} | Obstáculo: {hayObstaculo}");
                 choques++;
                 bloqueado = true;
                 yield break;
