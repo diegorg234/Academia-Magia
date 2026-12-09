@@ -16,10 +16,6 @@ public class EsferaManager : MonoBehaviour
     public TMP_Text textoFeedback;
     public TMP_Text textoResultadoFinal;
 
-    public AudioSource audioSource;
-    public AudioClip sonidoMeta;
-    public AudioClip sonidoCaida;
-
     private int caidas;
     private float tiempoPartida;
     private bool jugando;
@@ -75,7 +71,6 @@ public class EsferaManager : MonoBehaviour
         if (!jugando) return;
 
         caidas++;
-        ReproducirSonido(sonidoCaida);
 
         if (textoFeedback != null)
         {
@@ -91,7 +86,6 @@ public class EsferaManager : MonoBehaviour
         if (!jugando) return;
 
         jugando = false;
-        ReproducirSonido(sonidoMeta);
 
         if (rbEsfera != null)
         {
@@ -159,14 +153,6 @@ public class EsferaManager : MonoBehaviour
         if (textoMarcador != null)
         {
             textoMarcador.text = $"Caídas: {caidas}";
-        }
-    }
-
-    private void ReproducirSonido(AudioClip clip)
-    {
-        if (audioSource != null && clip != null)
-        {
-            audioSource.PlayOneShot(clip);
         }
     }
 
