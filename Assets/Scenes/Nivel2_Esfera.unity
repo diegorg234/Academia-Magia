@@ -201983,6 +201983,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: spikes individuales
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 546203507ff12df428877f40e1f4beff, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1968816579828940642, guid: 546203507ff12df428877f40e1f4beff, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1511942,6 +1511946,7 @@ MonoBehaviour:
   audioSource: {fileID: 0}
   sonidoMeta: {fileID: 0}
   sonidoCaida: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: 07d9741d4f55d804e9c8e26dc03afc49, type: 3}
 --- !u!1001 &1796545249
 PrefabInstance:
   m_ObjectHideFlags: 0
