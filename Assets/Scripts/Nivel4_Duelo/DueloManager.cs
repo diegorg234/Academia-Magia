@@ -22,7 +22,7 @@ public class DueloManager : MonoBehaviour
     public int totalRondas = 6;
     public int segundosPorRonda = 6;
     public float tiempoMantenerGesto = 0.4f;
-    public float tiempoEntreRondas = 3f;
+    public float tiempoEntreRondas = 4.5f;
 
     private int rondaActual = 0;
     private int aciertos = 0;
@@ -92,7 +92,8 @@ public class DueloManager : MonoBehaviour
         }
 
         textoRonda.text = "Ronda " + rondaActual + "/" + totalRondas;
-        textoFeedback.text = "";
+        if(rondaActual != 1)
+            textoFeedback.text = "SIGUIENTE RONDA";
 
         segundosRestantes = segundosPorRonda;
         contadorUnSegundo = 0f;
@@ -139,7 +140,7 @@ public class DueloManager : MonoBehaviour
             }
 
             contadorEspera -= Time.deltaTime;
-            if (contadorEspera <= 1f)
+            if (contadorEspera <= 2f)
             {
                 if (animatorMago != null)
                 {
@@ -213,7 +214,7 @@ public class DueloManager : MonoBehaviour
             else if (gestoPedido == "PulgarArriba")
             {
                 animatorMago.SetTrigger("Contrahechizo");
-                retrasoDanoEnemigo = 2.9f;
+                retrasoDanoEnemigo = 3f;
                 danoEnemigoPendiente = true;
             }
                 
